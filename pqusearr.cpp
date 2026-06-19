@@ -59,3 +59,21 @@ void PQArray<T>:: merge(const PQArray<T> &other) {
         data = temp;
     }
 }
+template<typename T>
+bool PQArray<T>::remove(T value) {
+    if (data.empty()) return false;
+    int index = -1;
+    for (int i=0; i<data.size(); i++) {
+        if (data[i] == value) {
+            index = i;
+            break;
+        }
+    }
+    if (index == -1) { return false; }
+    for (int i =index; i<data.size(); i++) {
+        data[i] = data [i+1];
+    }
+    data.pop_back();
+    return true;
+}
+

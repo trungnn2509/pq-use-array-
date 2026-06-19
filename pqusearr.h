@@ -19,5 +19,6 @@ private:
     T peek() const{ return data.back();}
     void travel();
     void merge(const PQArray<T>& other);
+    bool remove(T value);
 };
 #endif //PQARRAY_PQUSEARR_H
